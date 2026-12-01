@@ -237,9 +237,12 @@ func TestGovProposalPreservesLedgerOrderedProcedure(t *testing.T) {
 		0x84,
 		marshalOrFatal(t, uint64(5)),
 		marshalOrFatal(t, rewardAccount(0xe0)),
-		marshalOrFatal(t, cbor.Array{uint64(4), nil,
+		marshalOrFatal(t, cbor.Array{
+			uint64(4), nil,
 			cbor.Tag{Number: 258, Value: cbor.Array{script, key}},
-			cbor.Map{}, cbor.Tag{Number: 30, Value: cbor.Array{uint64(1), uint64(2)}}}),
+			cbor.Map{},
+			cbor.Tag{Number: 30, Value: cbor.Array{uint64(1), uint64(2)}},
+		}),
 		marshalOrFatal(t, anchor),
 	)
 	data := proposalWithProcedure(t, ledgerOrdered)

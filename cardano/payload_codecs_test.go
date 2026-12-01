@@ -87,46 +87,56 @@ func TestTypedPayloadsMatchHaskellFixtures(t *testing.T) {
 	}{
 		{"blocks", "blocks_v0", cardano.BlocksMadePayloadCodec{}, cardano.BlocksMade(0)},
 		{
-			"accounts", "entities_accounts_v0", cardano.AccountStatePayloadCodec{},
+			"accounts", "entities_accounts_v0",
+			cardano.AccountStatePayloadCodec{},
 			cardano.AccountState{},
 		},
 		{
-			"dreps", "entities_dreps_v0", cardano.DRepStatePayloadCodec{},
+			"dreps", "entities_dreps_v0",
+			cardano.DRepStatePayloadCodec{},
 			cardano.DRepState{Delegations: []cardano.Credential{}},
 		},
 		{
-			"committee", "entities_committee_v0", cardano.CommitteeStatePayloadCodec{},
+			"committee", "entities_committee_v0",
+			cardano.CommitteeStatePayloadCodec{},
 			cardano.CommitteeState{},
 		},
 		{
 			"vrf", "entities_stake_pools_vrf_key_hashes_v0",
-			cardano.VRFKeyHashCountPayloadCodec{}, cardano.VRFKeyHashCount(1),
+			cardano.VRFKeyHashCountPayloadCodec{},
+			cardano.VRFKeyHashCount(1),
 		},
 		{
-			"gov committee", "gov_committee_v0", cardano.GovCommitteePayloadCodec{},
+			"gov committee", "gov_committee_v0",
+			cardano.GovCommitteePayloadCodec{},
 			(*cardano.GovCommittee)(nil),
 		},
 		{
-			"constitution", "gov_constitution_v0", cardano.ConstitutionPayloadCodec{},
+			"constitution", "gov_constitution_v0",
+			cardano.ConstitutionPayloadCodec{},
 			cardano.Constitution{Anchor: cardano.Anchor{URL: "", Hash: seq(0x80, 32)}},
 		},
 		{
-			"pparams", "gov_pparams_v0", cardano.ProtocolParametersPayloadCodec{},
+			"pparams", "gov_pparams_v0",
+			cardano.ProtocolParametersPayloadCodec{},
 			fixtureProtocolParameters(),
 		},
 		{
-			"proposal roots", "gov_proposals_roots_v0", cardano.GovProposalRootPayloadCodec{},
+			"proposal roots", "gov_proposals_roots_v0",
+			cardano.GovProposalRootPayloadCodec{},
 			cardano.GovActionID{TransactionID: hash32From(0x90)},
 		},
 		{
-			"utxo", "utxo_v0", cardano.TxOutPayloadCodec{},
+			"utxo", "utxo_v0",
+			cardano.TxOutPayloadCodec{},
 			cardano.TxOut{
 				Format:  cardano.TxOutShelley,
 				Address: seq(0xe0, 29),
 			},
 		},
 		{
-			"proposal", "gov_proposals_v0", cardano.GovProposalPayloadCodec{},
+			"proposal", "gov_proposals_v0",
+			cardano.GovProposalPayloadCodec{},
 			cardano.GovProposal{
 				DRepVotes:      []cardano.CredentialVote{},
 				CommitteeVotes: []cardano.CredentialVote{},
@@ -140,15 +150,18 @@ func TestTypedPayloadsMatchHaskellFixtures(t *testing.T) {
 		},
 		{"nonces", "nonces_v0", cardano.NoncesPayloadCodec{}, neutralNonces()},
 		{
-			"mark", "snapshots_mark_v0", cardano.SnapshotPayloadCodec{},
+			"mark", "snapshots_mark_v0",
+			cardano.SnapshotPayloadCodec{},
 			cardano.SnapshotOut{Kind: cardano.SnapshotCoin, Coin: 100},
 		},
 		{
-			"set", "snapshots_set_v0", cardano.SnapshotPayloadCodec{},
+			"set", "snapshots_set_v0",
+			cardano.SnapshotPayloadCodec{},
 			cardano.SnapshotOut{Kind: cardano.SnapshotCoin, Coin: 200},
 		},
 		{
-			"go", "snapshots_go_v0", cardano.SnapshotPayloadCodec{},
+			"go", "snapshots_go_v0",
+			cardano.SnapshotPayloadCodec{},
 			cardano.SnapshotOut{Kind: cardano.SnapshotCoin, Coin: 300},
 		},
 	}

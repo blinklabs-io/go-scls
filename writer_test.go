@@ -358,7 +358,6 @@ func TestWriterCompressedFormatsPreserveFileContract(t *testing.T) {
 					t.Fatalf("%s proof: %v", lookup.name, err)
 				}
 			}
-
 		})
 	}
 }
