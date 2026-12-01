@@ -124,14 +124,11 @@ func appendArgument(dst *[]byte, major byte, value uint64) {
 	case value <= math.MaxUint8:
 		*dst = append(*dst, prefix|24, byte(value))
 	case value <= math.MaxUint16:
-		*dst = append(*dst, prefix|25, 0, 0)
-		binary.BigEndian.PutUint16((*dst)[len(*dst)-2:], uint16(value))
+		*dst = binary.BigEndian.AppendUint16(append(*dst, prefix|25), uint16(value))
 	case value <= math.MaxUint32:
-		*dst = append(*dst, prefix|26, 0, 0, 0, 0)
-		binary.BigEndian.PutUint32((*dst)[len(*dst)-4:], uint32(value))
+		*dst = binary.BigEndian.AppendUint32(append(*dst, prefix|26), uint32(value))
 	default:
-		*dst = append(*dst, prefix|27, 0, 0, 0, 0, 0, 0, 0, 0)
-		binary.BigEndian.PutUint64((*dst)[len(*dst)-8:], value)
+		*dst = binary.BigEndian.AppendUint64(append(*dst, prefix|27), value)
 	}
 }
 
